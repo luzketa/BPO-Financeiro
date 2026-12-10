@@ -42,7 +42,9 @@ def create_category(
         ]
     )
 
-    category_id = str(uuid4())
+    category_id = str(
+        uuid4()
+    )
 
     with engine.begin() as conn:
 
@@ -67,13 +69,20 @@ def create_category(
                 )
             """),
             {
-                "id": category_id,
+                "id":
+                    category_id,
+
                 "company_id":
-                    str(category.company_id),
+                    current_user[
+                        "company_id"
+                    ],
+
                 "name":
                     category.name,
+
                 "direction":
                     category.direction,
+
                 "dre_group":
                     category.dre_group
             }
@@ -104,7 +113,9 @@ def list_categories(
             """),
             {
                 "company_id":
-                    current_user["company_id"]
+                    current_user[
+                        "company_id"
+                    ]
             }
         )
 

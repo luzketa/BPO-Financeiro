@@ -57,6 +57,18 @@ export function Sidebar() {
         <Link href="/reports">
           Relatórios
         </Link>
+
+        <Link href="/cost_centers">
+          Centros de Custo
+        </Link>
+
+        <Link href="/bank_accounts">
+          Contas Bancárias
+        </Link>
+
+        <Link href="/receivables">
+          Contas a Receber
+        </Link>
       </nav>
     </aside>
   );

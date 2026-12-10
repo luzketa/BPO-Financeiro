@@ -23,10 +23,15 @@ router = APIRouter(
 
 @router.post("/")
 def create_entry(
-    entry: EntryCreate
+    entry: EntryCreate,
+    current_user=Depends(
+        get_current_user
+    )
 ):
 
-    entry_id = str(uuid4())
+    entry_id = str(
+        uuid4()
+    )
 
     with engine.begin() as conn:
 
@@ -59,18 +64,29 @@ def create_entry(
             {
                 "id":
                     entry_id,
+
                 "company_id":
-                    str(entry.company_id),
+                    current_user[
+                        "company_id"
+                    ],
+
                 "category_id":
-                    str(entry.category_id),
+                    str(
+                        entry.category_id
+                    ),
+
                 "entry_type":
                     entry.entry_type,
+
                 "description":
                     entry.description,
+
                 "amount":
                     entry.amount,
+
                 "competence_date":
                     entry.competence_date,
+
                 "status":
                     entry.status
             }
@@ -102,7 +118,9 @@ def list_entries(
             """),
             {
                 "company_id":
-                    current_user["company_id"]
+                    current_user[
+                        "company_id"
+                    ]
             }
         )
 

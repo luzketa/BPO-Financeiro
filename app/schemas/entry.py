@@ -5,7 +5,6 @@ from pydantic import BaseModel
 
 
 class EntryCreate(BaseModel):
-    company_id: UUID
     category_id: UUID
 
     entry_type: str
