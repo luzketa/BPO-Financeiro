@@ -11,12 +11,15 @@ from app.auth import create_access_token
 from app.schemas.auth import LoginRequest
 
 from app.security import verify_password
-
-from app.dependencies.auth import (get_current_user)
-
-from app.schemas.change_password import ChangePasswordRequest
-
 from app.security import hash_password
+
+from app.dependencies.auth import (
+    get_current_user
+)
+
+from app.schemas.change_password import (
+    ChangePasswordRequest
+)
 
 router = APIRouter(
     prefix="/auth",
@@ -36,7 +39,7 @@ def login(data: LoginRequest):
                     company_id,
                     email,
                     password_hash,
-                    role
+                    role,
                     active
                 FROM app_users
                 WHERE email = :email
@@ -46,6 +49,13 @@ def login(data: LoginRequest):
                 "email": data.email
             }
         ).fetchone()
+
+    if not user:
+
+        raise HTTPException(
+            status_code=401,
+            detail="Usuário não encontrado"
+        )
 
     if not user.active:
 
@@ -99,6 +109,7 @@ def me(
         "role":
             current_user["role"]
     }
+
 
 @router.post("/change-password")
 def change_password(
