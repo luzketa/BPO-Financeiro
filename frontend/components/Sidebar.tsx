@@ -1,8 +1,24 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
+
+import { useProfile } from "@/hooks/useProfile";
 
 export function Sidebar() {
+  const router = useRouter();
+
+  const profile =
+    useProfile();
+
+  function logout() {
+    localStorage.removeItem(
+      "token"
+    );
+
+    router.push("/login");
+  }
+
   return (
     <aside
       className="
@@ -11,17 +27,41 @@ export function Sidebar() {
       text-white
       min-h-screen
       p-4
+      flex
+      flex-col
       "
     >
       <h2
         className="
         text-2xl
         font-bold
-        mb-8
+        mb-4
         "
       >
-        BPO
+        BPO Financeiro
       </h2>
+
+      <div
+        className="
+        mb-8
+        border-b
+        border-slate-700
+        pb-4
+        "
+      >
+        <p className="text-sm">
+          {profile?.email}
+        </p>
+
+        <p
+          className="
+          text-xs
+          text-slate-300
+          "
+        >
+          Perfil: {profile?.role}
+        </p>
+      </div>
 
       <nav
         className="
@@ -32,6 +72,10 @@ export function Sidebar() {
       >
         <Link href="/dashboard">
           Dashboard
+        </Link>
+
+        <Link href="/cashflow">
+          Fluxo de Caixa
         </Link>
 
         <Link href="/companies">
@@ -51,25 +95,57 @@ export function Sidebar() {
         </Link>
 
         <Link href="/bank_accounts">
-          Bancos
-        </Link>
-
-        <Link href="/reports">
-          Relatórios
-        </Link>
-
-        <Link href="/cost_centers">
-          Centros de Custo
-        </Link>
-
-        <Link href="/bank_accounts">
           Contas Bancárias
         </Link>
 
         <Link href="/receivables">
           Contas a Receber
         </Link>
+
+        <Link href="/payables">
+          Contas a Pagar
+        </Link>
+
+        <Link href="/entries">
+          Lançamentos
+        </Link>
+
+        <Link href="/bank_transactions">
+          Movimentações Bancárias
+        </Link>
+
+        <Link href="/uploads">
+          Upload OFX
+        </Link>
+
+        <Link href="/reconciliation">
+          Conciliação
+        </Link>
+
+        <Link href="/settings">
+          Configurações
+        </Link>
+
+        <Link href="/reports">
+          Relatórios
+        </Link>
       </nav>
+
+      <button
+        onClick={
+          logout
+        }
+        className="
+        mt-auto
+        bg-red-600
+        hover:bg-red-700
+        text-white
+        p-2
+        rounded
+        "
+      >
+        Sair
+      </button>
     </aside>
   );
 }

@@ -21,8 +21,11 @@ def executive_dashboard(
         get_current_user
     )
 ):
-
-    company_id = current_user["company_id"]
+    company_id = (
+        current_user[
+            "company_id"
+        ]
+    )
 
     with engine.connect() as conn:
 
@@ -91,6 +94,75 @@ def executive_dashboard(
             }
         ).scalar()
 
+        recent_receivables = conn.execute(
+            text("""
+                SELECT
+                    customer_name,
+                    amount,
+                    due_date
+                FROM accounts_receivable
+                WHERE company_id =
+                    :company_id
+                ORDER BY due_date DESC
+                LIMIT 5
+            """),
+            {
+                "company_id":
+                    company_id
+            }
+        )
+
+        recent_payables = conn.execute(
+            text("""
+                SELECT
+                    supplier_name,
+                    amount,
+                    due_date
+                FROM accounts_payable
+                WHERE company_id =
+                    :company_id
+                ORDER BY due_date DESC
+                LIMIT 5
+            """),
+            {
+                "company_id":
+                    company_id
+            }
+        )
+
+        recent_entries = conn.execute(
+            text("""
+                SELECT
+                    description,
+                    amount,
+                    entry_type
+                FROM financial_entries
+                WHERE company_id =
+                    :company_id
+                ORDER BY competence_date DESC
+                LIMIT 5
+            """),
+            {
+                "company_id":
+                    company_id
+            }
+        )
+
+        receivables = [
+            dict(row._mapping)
+            for row in recent_receivables
+        ]
+
+        payables = [
+            dict(row._mapping)
+            for row in recent_payables
+        ]
+
+        entries = [
+            dict(row._mapping)
+            for row in recent_entries
+        ]
+
     projected_balance = (
         float(bank_balance)
         + float(total_receivable)
@@ -111,5 +183,14 @@ def executive_dashboard(
             projected_balance,
 
         "transaction_count":
-            transaction_count
+            transaction_count,
+
+        "recent_receivables":
+            receivables,
+
+        "recent_payables":
+            payables,
+
+        "recent_entries":
+            entries
     }

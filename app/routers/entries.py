@@ -43,6 +43,7 @@ def create_entry(
                     id,
                     company_id,
                     category_id,
+                    cost_center_id,
                     entry_type,
                     description,
                     amount,
@@ -54,6 +55,7 @@ def create_entry(
                     :id,
                     :company_id,
                     :category_id,
+                    :cost_center_id,
                     :entry_type,
                     :description,
                     :amount,
@@ -73,6 +75,11 @@ def create_entry(
                 "category_id":
                     str(
                         entry.category_id
+                    ),
+
+                "cost_center_id":
+                    str(
+                        entry.cost_center_id
                     ),
 
                 "entry_type":
